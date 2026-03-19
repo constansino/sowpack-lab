@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOWPack Lab</title>
+    <meta
+      name="description"
+      content="SOWPack Lab helps freelancers, agencies, and consultants turn a project agreement into a cleaner statement of work with scope, deliverables, payment milestones, and acceptance criteria."
+    />
+    <meta property="og:title" content="SOWPack Lab" />
+    <meta
+      property="og:description"
+      content="Generate a forwardable statement-of-work draft with project summary, deliverables, client responsibilities, payment schedule, exclusions, and kickoff checklist."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <section class="hero__copy">
+          <p class="eyebrow">Verbal agreement -> cleaner SOW -> faster kickoff</p>
+          <h1>SOWPack Lab</h1>
+          <p class="hero__lede">
+            Turn a loosely agreed project into a sharper statement of work with clearer scope,
+            deliverables, payment timing, client responsibilities, and acceptance criteria.
+          </p>
+          <div class="hero__chips">
+            <span>Scope block</span>
+            <span>Deliverables</span>
+            <span>Payment schedule</span>
+            <span>Acceptance</span>
+            <span>Kickoff checklist</span>
+          </div>
+        </section>
+
+        <aside class="hero__card">
+          <p class="hero__card-label">Best use cases</p>
+          <ul>
+            <li>Fixed-scope projects</li>
+            <li>Short sprints</li>
+            <li>Design and copy work</li>
+            <li>Audit plus implementation</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel--form">
+          <div class="panel__head">
+            <div>
+              <p class="section-label">Input</p>
+              <h2>Project Setup</h2>
+            </div>
+            <button id="sampleButton" class="button button--ghost" type="button">Load sample</button>
+          </div>
+
+          <form id="sowForm" class="form-grid">
+            <label class="field">
+              <span>Project name</span>
+              <input
+                id="project"
+                name="project"
+                type="text"
+                placeholder="Homepage rewrite and conversion sprint"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Client type</span>
+              <input
+                id="client"
+                name="client"
+                type="text"
+                placeholder="Workflow SaaS with a self-serve trial"
+                required
+              />
+            </label>
+
+            <label class="field field--wide">
+              <span>Project objective</span>
+              <textarea
+                id="objective"
+                name="objective"
+                rows="3"
+                placeholder="Clarify the homepage message, tighten the first-screen path, and improve trial-to-demo conversion."
+                required
+              ></textarea>
+            </label>
+
+            <label class="field">
+              <span>Main deliverables</span>
+              <input
+                id="deliverables"
+                name="deliverables"
+                type="text"
+                placeholder="Homepage copy rewrite, wireframe notes, and a walkthrough Loom"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Timeline</span>
+              <input
+                id="timeline"
+                name="timeline"
+                type="text"
+                placeholder="14 calendar days from kickoff"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Total fee</span>
+              <input
+                id="fee"
+                name="fee"
+                type="text"
+                placeholder="$3.5k fixed"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Deposit or first payment</span>
+              <input
+                id="deposit"
+                name="deposit"
+                type="text"
+                placeholder="50% due before kickoff"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Final payment trigger</span>
+              <input
+                id="finalPayment"
+                name="finalPayment"
+                type="text"
+                placeholder="Remaining 50% due on final delivery"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Client responsibilities</span>
+              <input
+                id="responsibilities"
+                name="responsibilities"
+                type="text"
+                placeholder="Provide brand context, approvals, access, and feedback within 2 business days"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Acceptance rule</span>
+              <input
+                id="acceptance"
+                name="acceptance"
+                type="text"
+                placeholder="One structured revision round, then final sign-off within 3 business days"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Exclusions</span>
+              <input
+                id="exclusions"
+                name="exclusions"
+                type="text"
+                placeholder="No custom development, analytics setup, or extra funnel pages outside scope"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Tone</span>
+              <select id="tone" name="tone">
+                <option value="clear">Clear</option>
+                <option value="formal">Formal</option>
+                <option value="practical">Practical</option>
+                <option value="tight">Tight</option>
+              </select>
+            </label>
+
+            <div class="form-actions">
+              <button class="button" type="submit">Build SOW</button>
+              <button id="resetButton" class="button button--ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel--results">
+          <div class="panel__head">
+            <div>
+              <p class="section-label">Output</p>
+              <h2>SOW Draft Pack</h2>
+            </div>
+            <button id="copyButton" class="button button--ghost" type="button">Copy all</button>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <p class="card__label">Contract angle</p>
+              <p id="angle" class="muted">A sharper contract angle will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Project summary</p>
+              <p id="summary" class="muted">The project summary will appear here.</p>
+            </article>
+
+            <article class="card card--full">
+              <p class="card__label">Statement of work</p>
+              <pre id="sowBlock" class="output muted">The SOW draft will appear here.</pre>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Payment schedule</p>
+              <p id="paymentSchedule" class="muted">The payment schedule will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Acceptance line</p>
+              <p id="acceptanceLine" class="muted">The acceptance line will appear here.</p>
+            </article>
+
+            <article class="card card--full">
+              <p class="card__label">Kickoff checklist</p>
+              <pre id="kickoffChecklist" class="output muted">The kickoff checklist will appear here.</pre>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Settlement wallet</p>
+              <div class="wallet-box">
+                <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+                <button id="walletButton" class="button button--ghost button--small" type="button">
+                  Copy wallet
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
